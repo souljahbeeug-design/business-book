@@ -1,0 +1,117 @@
+rules_version = '2';
+
+// Security rules for Business Book. Deployed with: firebase deploy --only firestore
+// The app talks to the database directly, so these rules are what stop one person
+// from reading or changing another person's data.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isUser(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // ---- Media house directory: read-only for the app. ----
+    // Update it with scripts/seed-media-houses.mjs (admin access) or the Firebase console.
+    match /media_houses/{mediaId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // ---- Each person's own profile, read list and saved articles. ----
+    match /users/{uid} {
+      allow read, delete: if isUser(uid);
+      allow create, update: if isUser(uid)
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 120
+        && (!('blocked' in request.resource.data) || request.resource.data.blocked is list);
+
+      match /readList/{mediaId} {
+        allow read, write: if isUser(uid);
+      }
+      match /saved/{articleId} {
+        allow read, write: if isUser(uid);
+      }
+    }
+
+    // ---- Articles: shared reader counts and comments. ----
+    match /articles/{articleId} {
+      function readerPath() {
+        return /databases/$(database)/documents/articles/$(articleId)/readers/$(request.auth.uid);
+      }
+      function changed() {
+        return request.resource.data.diff(resource.data).affectedKeys();
+      }
+
+      allow read: if signedIn();
+
+      // Created by the first reader, together with their reader record.
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['url', 'title', 'source', 'readerCount', 'commentCount', 'firstSeenAt'])
+        && request.resource.data.url is string && request.resource.data.url.size() <= 2000
+        && request.resource.data.title is string && request.resource.data.title.size() <= 500
+        && request.resource.data.readerCount == 1
+        && request.resource.data.commentCount == 0
+        && existsAfter(readerPath());
+
+      allow update: if signedIn() && (
+        // A new reader: count goes up by exactly one, alongside their new reader record.
+        (changed().hasOnly(['readerCount'])
+          && request.resource.data.readerCount == resource.data.readerCount + 1
+          && !exists(readerPath())
+          && existsAfter(readerPath()))
+        ||
+        // A comment added or removed.
+        (changed().hasOnly(['commentCount'])
+          && (request.resource.data.commentCount == resource.data.commentCount + 1
+              || request.resource.data.commentCount == resource.data.commentCount - 1))
+      );
+
+      match /readers/{uid} {
+        allow read: if isUser(uid);
+        allow create: if isUser(uid) && request.resource.data.uid == uid;
+        allow delete: if isUser(uid);
+      }
+
+      match /comments/{commentId} {
+        allow read: if signedIn();
+        allow create: if signedIn()
+          && request.resource.data.keys().hasOnly(['uid', 'name', 'country', 'text', 'createdAt', 'reportCount'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 2000
+          && request.resource.data.name is string && request.resource.data.name.size() <= 120
+          && request.resource.data.reportCount == 0
+          && request.resource.data.createdAt == request.time;
+        // Only the author can delete. Anyone signed in can add one report, once.
+        allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+        allow update: if signedIn()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reportCount'])
+          && request.resource.data.reportCount == resource.data.reportCount + 1
+          && existsAfter(/databases/$(database)/documents/reports/$(articleId + '_' + commentId + '_' + request.auth.uid))
+          && !exists(/databases/$(database)/documents/reports/$(articleId + '_' + commentId + '_' + request.auth.uid));
+      }
+    }
+
+    // Collection-group queries used when someone deletes their account.
+    match /{path=**}/comments/{commentId} {
+      allow read: if signedIn();
+    }
+    match /{path=**}/readers/{uid} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // ---- Reports on comments: write-once, readable only in the Firebase console. ----
+    match /reports/{reportId} {
+      // (resource == null lets the app check "have I already reported this?")
+      allow read: if signedIn() && (resource == null || resource.data.reporterUid == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.reporterUid == request.auth.uid
+        && reportId == request.resource.data.articleId + '_' + request.resource.data.commentId + '_' + request.auth.uid;
+    }
+  }
+}

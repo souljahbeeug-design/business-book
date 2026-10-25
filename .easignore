@@ -1,0 +1,15 @@
+# EAS Build uses this file instead of .gitignore, so the .env file with your
+# Firebase settings is included in cloud builds. (Firebase app settings are not secret.)
+node_modules/
+.expo/
+dist/
+web-build/
+scripts/node_modules/
+service-account*.json
+*.jks
+*.p8
+*.p12
+*.key
+.firebase/
+store-assets/
+hosting/

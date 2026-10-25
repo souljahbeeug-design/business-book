@@ -1,0 +1,30 @@
+[
+  { "id": "al-jazeera", "name": "Al Jazeera", "country": "Qatar", "region": "Global", "language": "en", "website": "https://www.aljazeera.com", "feedUrl": "https://www.aljazeera.com/xml/rss/all.xml", "paywall": false, "feedChecked": "2026-10-21" },
+  { "id": "bbc-news", "name": "BBC News", "country": "United Kingdom", "region": "Global", "language": "en", "website": "https://www.bbc.com/news", "feedUrl": "https://feeds.bbci.co.uk/news/world/rss.xml", "paywall": false },
+  { "id": "the-guardian", "name": "The Guardian", "country": "United Kingdom", "region": "Global", "language": "en", "website": "https://www.theguardian.com", "feedUrl": "https://www.theguardian.com/world/rss", "paywall": false },
+  { "id": "npr", "name": "NPR", "country": "United States", "region": "Global", "language": "en", "website": "https://www.npr.org", "feedUrl": "https://feeds.npr.org/1001/rss.xml", "paywall": false, "feedChecked": "2026-10-21" },
+  { "id": "new-york-times", "name": "The New York Times", "country": "United States", "region": "Global", "language": "en", "website": "https://www.nytimes.com", "feedUrl": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", "paywall": true },
+  { "id": "deutsche-welle", "name": "Deutsche Welle", "country": "Germany", "region": "Global", "language": "en", "website": "https://www.dw.com/en", "feedUrl": "https://rss.dw.com/rdf/rss-en-all", "paywall": false },
+  { "id": "france-24", "name": "France 24", "country": "France", "region": "Global", "language": "en", "website": "https://www.france24.com/en", "feedUrl": "https://www.france24.com/en/rss", "paywall": false },
+  { "id": "reuters", "name": "Reuters", "country": "United Kingdom", "region": "Global", "language": "en", "website": "https://www.reuters.com", "feedUrl": null, "paywall": false },
+  { "id": "financial-times", "name": "Financial Times", "country": "United Kingdom", "region": "Global", "language": "en", "website": "https://www.ft.com", "feedUrl": null, "paywall": true },
+  { "id": "bloomberg", "name": "Bloomberg", "country": "United States", "region": "Global", "language": "en", "website": "https://www.bloomberg.com", "feedUrl": null, "paywall": true },
+
+  { "id": "brussels-times", "name": "The Brussels Times", "country": "Belgium", "region": "Europe", "language": "en", "website": "https://www.brusselstimes.com", "feedUrl": null, "paywall": false },
+  { "id": "brussels-morning", "name": "Brussels Morning Newspaper", "country": "Belgium", "region": "Europe", "language": "en", "website": "https://brusselsmorning.com", "feedUrl": "https://brusselsmorning.com/feed/", "paywall": false, "feedChecked": "2026-10-21" },
+  { "id": "vrt-nws", "name": "VRT NWS (English)", "country": "Belgium", "region": "Europe", "language": "en", "website": "https://www.vrt.be/vrtnws/en/", "feedUrl": "https://www.vrt.be/vrtnws/en.rss.articles.xml", "paywall": false, "feedChecked": "2026-10-21" },
+  { "id": "hln", "name": "HLN", "country": "Belgium", "region": "Europe", "language": "nl", "website": "https://www.hln.be", "feedUrl": null, "paywall": true },
+  { "id": "het-nieuwsblad", "name": "Het Nieuwsblad", "country": "Belgium", "region": "Europe", "language": "nl", "website": "https://www.nieuwsblad.be", "feedUrl": null, "paywall": true },
+
+  { "id": "independent-uganda", "name": "The Independent Uganda", "country": "Uganda", "region": "Africa", "language": "en", "website": "https://www.independent.co.ug", "feedUrl": "https://www.independent.co.ug/feed/", "paywall": false, "feedChecked": "2026-10-21" },
+  { "id": "nile-post", "name": "Nile Post", "country": "Uganda", "region": "Africa", "language": "en", "website": "https://nilepost.co.ug", "feedUrl": "https://nilepost.co.ug/feed", "paywall": false, "feedChecked": "2026-10-21" },
+  { "id": "daily-monitor", "name": "Daily Monitor", "country": "Uganda", "region": "Africa", "language": "en", "website": "https://www.monitor.co.ug", "feedUrl": null, "paywall": true },
+  { "id": "new-vision", "name": "New Vision", "country": "Uganda", "region": "Africa", "language": "en", "website": "https://www.newvision.co.ug", "feedUrl": null, "paywall": false },
+  { "id": "chimpreports", "name": "ChimpReports", "country": "Uganda", "region": "Africa", "language": "en", "website": "https://chimpreports.com", "feedUrl": null, "paywall": false },
+  { "id": "the-standard-kenya", "name": "The Standard", "country": "Kenya", "region": "Africa", "language": "en", "website": "https://www.standardmedia.co.ke", "feedUrl": "https://www.standardmedia.co.ke/rss/headlines.php", "paywall": false, "feedChecked": "2026-10-21" },
+  { "id": "nation-africa", "name": "Nation", "country": "Kenya", "region": "Africa", "language": "en", "website": "https://nation.africa/kenya", "feedUrl": null, "paywall": true },
+  { "id": "business-daily-africa", "name": "Business Daily", "country": "Kenya", "region": "Africa", "language": "en", "website": "https://www.businessdailyafrica.com", "feedUrl": null, "paywall": true },
+  { "id": "the-east-african", "name": "The EastAfrican", "country": "Kenya", "region": "Africa", "language": "en", "website": "https://www.theeastafrican.co.ke", "feedUrl": null, "paywall": true },
+  { "id": "the-citizen-tz", "name": "The Citizen", "country": "Tanzania", "region": "Africa", "language": "en", "website": "https://www.thecitizen.co.tz", "feedUrl": null, "paywall": false },
+  { "id": "premium-times", "name": "Premium Times", "country": "Nigeria", "region": "Africa", "language": "en", "website": "https://www.premiumtimesng.com", "feedUrl": "https://www.premiumtimesng.com/feed", "paywall": false, "feedChecked": "2026-10-21" }
+]
