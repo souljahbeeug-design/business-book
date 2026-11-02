@@ -153,7 +153,6 @@ export default function ArticleScreen({ route, navigation }: Props) {
           thirdPartyCookiesEnabled
           allowsInlineMediaPlayback
           pullToRefreshEnabled
-          decelerationRate="normal"
         />
       </View>
 
