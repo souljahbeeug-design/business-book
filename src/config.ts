@@ -17,5 +17,15 @@ export const links = {
   invite: process.env.EXPO_PUBLIC_INVITE_URL ?? '',
 };
 
+/** Shown on the in-app Contact us screen and on hosting/contact.html. Keep the two in step. */
+export const contact = {
+  phoneDisplay: '+256 786 889 848',
+  phoneDial: '+256786889848',
+  developer: 'Souljah Bee',
+  operators: 'Daniel Kriss Baguma and Hellen Nabulya',
+  address: 'P.O. Box 31061, Kampala, Uganda',
+  page: 'https://business-book-34786.web.app/contact.html',
+};
+
 /** A comment reported this many times is hidden for everyone until reviewed. */
 export const HIDE_AFTER_REPORTS = 3;

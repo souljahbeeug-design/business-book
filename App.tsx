@@ -18,6 +18,7 @@ import SavedScreen from './src/screens/SavedScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
 import MediaHouseScreen from './src/screens/MediaHouseScreen';
 import ArticleScreen from './src/screens/ArticleScreen';
+import ContactScreen from './src/screens/ContactScreen';
 import type { RootStackParamList, TabParamList } from './src/types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -71,6 +72,7 @@ function Root() {
       <Stack.Screen name="Tabs" component={Tabs} options={{ headerShown: false }} />
       <Stack.Screen name="MediaHouse" component={MediaHouseScreen} options={{ title: '' }} />
       <Stack.Screen name="Article" component={ArticleScreen} options={{ headerShown: false }} />
+      <Stack.Screen name="Contact" component={ContactScreen} options={{ title: 'Contact us' }} />
     </Stack.Navigator>
   );
 }

@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as WebBrowser from 'expo-web-browser';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '../theme';
-import { links } from '../config';
+import { contact, links } from '../config';
 import { Field, PrimaryButton, TextButton } from '../components/ui';
 import { friendlyAuthError, resetPassword, signIn, signUp } from '../services/auth';
 import { birthdateError, emailError } from '../lib/text';
@@ -74,6 +74,16 @@ export default function AuthScreen() {
   const openDoc = (url: string) => {
     if (url) WebBrowser.openBrowserAsync(url).catch(() => {});
   };
+
+  const showContact = () =>
+    Alert.alert(
+      'Contact us',
+      `Business Book\nPhone: ${contact.phoneDisplay}\n\nDeveloper: ${contact.developer}\n${contact.operators}\n${contact.address}`,
+      [
+        { text: 'Close', style: 'cancel' },
+        { text: 'Call', onPress: () => Linking.openURL(`tel:${contact.phoneDial}`).catch(() => {}) },
+      ],
+    );
 
   const isSignUp = mode === 'signUp';
 
@@ -190,6 +200,10 @@ export default function AuthScreen() {
             color={colors.accent}
           />
         </View>
+
+        <View style={styles.contactRow}>
+          <TextButton label={`Contact us: ${contact.phoneDisplay}`} onPress={showContact} color={colors.onNavyMuted} />
+        </View>
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -208,5 +222,6 @@ const styles = StyleSheet.create({
   error: { color: colors.danger, fontSize: 13, marginTop: 4 },
   formError: { color: colors.danger, fontSize: 14, fontWeight: '600' },
   switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 8, flexWrap: 'wrap' },
+  contactRow: { alignItems: 'center' },
   switchText: { color: colors.onNavyMuted, fontSize: 15 },
 });

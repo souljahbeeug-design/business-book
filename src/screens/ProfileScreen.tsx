@@ -3,11 +3,14 @@ import { Alert, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View 
 import { Ionicons } from '@expo/vector-icons';
 import * as WebBrowser from 'expo-web-browser';
 import Constants from 'expo-constants';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { colors } from '../theme';
 import { links } from '../config';
 import { useAuth } from '../context/AuthContext';
 import { deleteAccount, friendlyAuthError, signOut } from '../services/auth';
 import { PrimaryButton, TextButton } from '../components/ui';
+import type { RootStackParamList } from '../types';
 
 function Row(props: {
   icon: React.ComponentProps<typeof Ionicons>['name'];
@@ -27,6 +30,7 @@ function Row(props: {
 
 export default function ProfileScreen() {
   const { user, profile } = useAuth();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -59,6 +63,7 @@ export default function ProfileScreen() {
       </View>
 
       <View style={styles.card}>
+        <Row icon="call-outline" label="Contact us" onPress={() => navigation.navigate('Contact')} />
         <Row icon="document-text-outline" label="Terms of Use" onPress={() => open(links.terms)} />
         <Row icon="shield-checkmark-outline" label="Privacy Policy" onPress={() => open(links.privacy)} />
         <Row

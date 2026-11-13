@@ -57,6 +57,7 @@ export type RootStackParamList = {
   Tabs: NavigatorScreenParams<TabParamList> | undefined;
   MediaHouse: { mediaId: string };
   Article: ArticleRef;
+  Contact: undefined;
 };
 
 export type TabParamList = {
