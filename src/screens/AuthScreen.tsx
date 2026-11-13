@@ -9,6 +9,9 @@ import { Field, PrimaryButton, TextButton } from '../components/ui';
 import { friendlyAuthError, resetPassword, signIn, signUp } from '../services/auth';
 import { birthdateError, emailError } from '../lib/text';
 
+/** Must match the Privacy Policy and Terms (section 9 / Your account). */
+const MIN_AGE = 18;
+
 type Mode = 'signIn' | 'signUp';
 
 export default function AuthScreen() {
@@ -33,7 +36,7 @@ export default function AuthScreen() {
       if (!country.trim()) e.country = 'Enter your country.';
       if (phone.trim() && !/^\+?[0-9 ()-]{7,20}$/.test(phone.trim()))
         e.phone = 'Enter a valid phone number, e.g. +256 700 000000.';
-      e.birthdate = birthdateError(birthdate);
+      e.birthdate = birthdateError(birthdate, MIN_AGE);
       if (!agreed) e.agreed = 'Please accept the terms to continue.';
     }
     setErrors(e);
