@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Business Book",
+    "slug": "business-book",
+    "scheme": "businessbook",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#12233D"
+    },
+    "ios": {
+      "bundleIdentifier": "com.businessbookmedia.app",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.businessbookmedia.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#12233D"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": [
+      "expo-web-browser",
+      "expo-font"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "6a4bbf9b-85d9-4afa-8e9a-6c3faaf2b857"
+      }
+    },
+    "owner": "souljahbee"
+  }
+}
