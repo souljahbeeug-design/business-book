@@ -1,0 +1,87 @@
+# Place this file in your app repo at: .github/workflows/eas-release.yml
+#
+# What it does:
+#   - On every pull request: installs dependencies and runs tests.
+#   - On every push to main: runs tests, then builds the Android app with EAS
+#     and submits it to your Google Play closed testing track.
+#   - On every push to the "preview" branch: publishes an over-the-air (OTA)
+#     update with EAS Update, with no new store build needed.
+#
+# One-time setup:
+#   1. Create an Expo access token: expo.dev -> Account settings -> Access tokens.
+#   2. In GitHub: repo -> Settings -> Secrets and variables -> Actions ->
+#      New repository secret, named EXPO_TOKEN, holding that token.
+#   3. Give EAS your Google Play service account key once, by running locally:
+#         eas credentials   (Android -> Google Service Account -> upload key)
+#   4. Copy the eas.json example into your project root (merge with yours).
+
+name: EAS Build and Release
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, preview]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      # Runs your test script if you have one; remove "--if-present" once you do.
+      - run: npm test --if-present -- --ci
+
+  release-android:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - run: npm ci
+
+      # Builds in the cloud. Once your Google Play service account key is
+      # uploaded with "eas credentials", add --auto-submit to the end of this
+      # line so each build is also sent to Play closed testing.
+      - run: eas build --platform android --profile production --non-interactive --no-wait
+
+  ota-update:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/preview'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - run: npm ci
+
+      # Requires expo-updates in the app: run "npx expo install expo-updates"
+      # and "eas update:configure" once locally first.
+      - run: eas update --branch preview --environment preview --message "${{ github.event.head_commit.message }}" --non-interactive
