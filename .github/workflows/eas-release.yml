@@ -58,8 +58,10 @@ jobs:
 
       - run: npm ci
 
-      # Builds in the cloud and, when done, submits to Play closed testing.
-      - run: eas build --platform android --profile production --non-interactive --auto-submit
+      # Builds in the cloud. Once your Google Play service account key is
+      # uploaded with "eas credentials", add --auto-submit to the end of this
+      # line so each build is also sent to Play closed testing.
+      - run: eas build --platform android --profile production --non-interactive --no-wait
 
   ota-update:
     needs: test
@@ -82,4 +84,4 @@ jobs:
 
       # Requires expo-updates in the app: run "npx expo install expo-updates"
       # and "eas update:configure" once locally first.
-      - run: eas update --branch preview --message "${{ github.event.head_commit.message }}" --non-interactive
+      - run: eas update --branch preview --environment preview --message "${{ github.event.head_commit.message }}" --non-interactive
