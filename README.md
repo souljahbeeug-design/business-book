@@ -67,3 +67,34 @@ An article's ID is a hash of its cleaned-up web address, so the same story opene
 - 13 of the 26 starter media houses have news feeds; 8 of those were confirmed live on 21 October 2026 (marked `feedChecked`). The rest are long-running public feeds that couldn't be checked from the build environment; if one stops working, the app shows the front-page link instead.
 
 Not yet done: running the app on a device and testing the security rules against a live Firebase project. Step 5 of DEPLOY.md is where that happens.
+
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| App | React Native, Expo (Android and iPhone from one codebase) |
+| Backend | Firebase (Authentication, Hosting) |
+| Builds and releases | EAS Build, EAS Update, Google Play Console |
+| CI/CD | GitHub Actions |
+| Tests | Node.js built-in test runner (`node --test`) |
+
+## CI/CD pipeline
+
+[![EAS Build and Release](https://github.com/souljahbeeug-design/business-book/actions/workflows/eas-release.yml/badge.svg)](https://github.com/souljahbeeug-design/business-book/actions/workflows/eas-release.yml)
+
+Every change goes through an automated pipeline defined in [`.github/workflows/eas-release.yml`](.github/workflows/eas-release.yml):
+
+```
+Pull request    ──► Install dependencies ──► Run tests
+Push to main    ──► Run tests ──► EAS Build (signed Android Play Store build)
+Push to preview ──► Run tests ──► EAS Update (over-the-air update to the preview channel)
+```
+
+- **Tests gate every release.** Builds and updates only run after the test job passes.
+- **CI signs in with a scoped robot user.** An Expo robot account with the Developer role provides the `EXPO_TOKEN` GitHub secret, so no personal credentials are stored in CI.
+- **Configuration stays out of the repository.** Firebase settings live in EAS environment variables, kept separately for `preview` and `production`. The local `.env` file is git-ignored, and `.env.example` lists the variables needed.
+- **Versions are managed remotely.** `appVersionSource: remote` with `autoIncrement` gives every production build a new version code automatically.
+- **Release channels are separate.** Production builds use the `production` channel and preview builds use `preview`, so over-the-air updates only reach the intended builds.
+
+Run the tests locally with `npm test` (Node.js 22 or later).
